@@ -1,10 +1,21 @@
-// 增量编译测试
 #include <stdio.h>
+#include <string.h>
 #include "student.h"
 
 int main(int argc, char *argv[]) {
+    if (argc == 3 && strcmp(argv[1], "--count-lines") == 0) {
+        int line_count = count_nonempty_lines(argv[2]);
+        if (line_count == -1) {
+            fprintf(stderr, "错误：无法打开文件 %s\n", argv[2]);
+            return 1;
+        }
+        printf("非空行数：%d\n", line_count);
+        return 0;
+    }
+
     if (argc != 2) {
         fprintf(stderr, "用法：%s <students.txt文件路径>\n", argv[0]);
+        fprintf(stderr, "统计非空行：%s --count-lines <文本文件路径>\n", argv[0]);
         return 1;
     }
 
@@ -37,6 +48,11 @@ int main(int argc, char *argv[]) {
 
     printf("\n成绩从高到低排序结果：\n");
     print_students(students, count);
+
+    int nonempty_lines = count_nonempty_lines(argv[1]);
+    if (nonempty_lines >= 0) {
+        printf("\n非空行数：%d\n", nonempty_lines);
+    }
 
     return 0;
 }

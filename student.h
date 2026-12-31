@@ -16,4 +16,5 @@ void sort_by_score_desc(Student students[], int count);
 void print_statistics(const Student students[], int count);
 void print_students(const Student students[], int count);
 
+int count_nonempty_lines(const char *path);
 #endif

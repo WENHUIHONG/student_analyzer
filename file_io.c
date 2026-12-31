@@ -42,3 +42,32 @@ int load_students(const char *path, Student students[], int max_count) {
     fclose(fp);
     return count;
 }
+
+int count_nonempty_lines(const char *path) {
+    FILE *fp = fopen(path, "r");
+    if (fp == NULL) {
+        return -1;
+    }
+
+    char line[1024];
+    int count = 0;
+
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        int has_visible_char = 0;
+
+        for (int i = 0; line[i] != '\0'; i++) {
+            if (line[i] != ' ' && line[i] != '\t' &&
+                line[i] != '\n' && line[i] != '\r') {
+                has_visible_char = 1;
+                break;
+            }
+        }
+
+        if (has_visible_char) {
+            count++;
+        }
+    }
+
+    fclose(fp);
+    return count;
+}
